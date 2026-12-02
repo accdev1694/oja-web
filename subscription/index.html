@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Return to Oja</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#101a2b;color:#e8f0f4;font:17px/1.6 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+a{display:inline-block;margin-top:16px;padding:14px 28px;border-radius:12px;background:#00d4aa;color:#06211b;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Back to Oja</h1>
+<p id="text">Open the app to see your subscription.</p>
+<a href="oja://subscription">Open Oja</a>
+</main>
+<script>
+var query = new URLSearchParams(location.search);
+if (query.has("success")) {
+  document.getElementById("title").textContent = "Thanks for subscribing";
+  document.getElementById("text").textContent = "Premium switches on in the app within a moment.";
+} else if (query.has("cancelled")) {
+  document.getElementById("title").textContent = "Checkout cancelled";
+  document.getElementById("text").textContent = "You have not been charged.";
+}
+</script>
+</body>
+</html>
